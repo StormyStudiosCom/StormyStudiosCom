@@ -25,10 +25,12 @@ Every project is shaped around the business and the people using it. The right C
 
 ## Selected Work
 
+From Ware Commercial’s property website to Longstone IT’s identity and website, see [our work with Devon businesses](https://stormystudios.com/devon-web-design/) and how we approach each project.
+
 | Ware Commercial | Longstone IT | Crayon Architects |
 | --- | --- | --- |
 | [![Ware Commercial desktop website in dark Safari](media/ware-commercial-desktop.png)](PORTFOLIO.md#ware-commercial) | [![Longstone IT desktop website in dark Safari](media/longstone-desktop.png)](PORTFOLIO.md#longstone-it) | [![Crayon Architects desktop website in dark Safari](media/crayon-desktop.png)](PORTFOLIO.md#crayon-architects) |
-| Commercial property website | Brand identity and bespoke website | Content-managed architecture portfolio |
+| Commercial property website · [Case study](https://stormystudios.com/work/ware-commercial/) | Brand identity and bespoke website · [Case study](https://stormystudios.com/work/longstone-it/) | Content-managed architecture portfolio |
 
 | Robins & Robins | Shoreside Pursers | IT Support Devon |
 | --- | --- | --- |
