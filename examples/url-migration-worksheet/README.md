@@ -45,3 +45,8 @@ Check Search Console over the following weeks for crawl errors, indexing changes
 On [Ware Commercial's property website](https://stormystudios.com/work/ware-commercial/), older property links need to lead to the right current information while listings change. For [Longstone IT](https://stormystudios.com/work/longstone-it/), prospective clients assessing services and existing customers needing support have different destinations. Those distinctions are why we map URLs around real tasks before deciding what redirects to write.
 
 This worksheet is one part of [our SEO work in Cornwall and Devon](https://stormystudios.com/seo-cornwall-devon/): technical checks, useful content, accessible journeys and ongoing review are handled together. Prepared by [Stormy Studios](https://stormystudios.com/), based in Cornwall and working with clients across Devon and the UK.
+
+## Further reading
+
+- [Google Search Central: Site moves with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
+- [Google Search Central: Specify a canonical URL](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
