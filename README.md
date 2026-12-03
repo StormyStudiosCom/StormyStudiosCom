@@ -65,9 +65,10 @@ Individual testimonial cards reproduced from [the Stormy Studios website](https:
 | --- | --- |
 | ![Paul Robins: Very knowledgeable and great to work with. The work has been very effective for us. Highly recommended.](media/review-paul-robins.png) | ![Khara Pierre: The branding, imagery, and overall design were excellent and far exceeded my expectations.](media/review-khara-pierre.png) |
 
-## Interface Examples
+## Practical Resources
 
-[Native HTML FAQ](examples/native-html-faq/) — a standalone source companion to our FAQ tutorial, with native disclosure controls, readable answers and implementation notes.
+- [Website URL migration worksheet](examples/url-migration-worksheet/) — a versioned guide and editable URL map for keeping important pages and enquiry routes intact during a rebuild.
+- [Native HTML FAQ](examples/native-html-faq/) — a standalone source companion to our FAQ tutorial, with native disclosure controls, readable answers and implementation notes.
 
 ## How We Work
 
