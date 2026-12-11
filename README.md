@@ -16,12 +16,12 @@ Clear direction, considered design and dependable technical work, from the first
 
 | Design and direction | Development and delivery | Performance and ongoing care |
 | --- | --- | --- |
-| Website strategy and structure | Bespoke, responsive websites | Technical and on-site SEO |
+| Website strategy and structure | Bespoke, responsive websites | [Technical and on-site SEO](https://stormystudios.com/seo-cornwall-devon/) |
 | Brand identity and digital design | Custom content management systems | Accessibility and performance testing |
 | Interface and product design | Ecommerce and Shopify development | Hosting, maintenance and website support |
 | Clear content and user journeys | Web applications, portals and integrations | AI consulting and useful integrations |
 
-Every project is shaped around the business and the people using it. The right CMS, platform and technical approach follow from the work, not the other way around.
+Every project is shaped around the business and the people using it. Our [approach to platforms, security and ongoing care](https://stormystudios.com/website-technology/) explains how we choose and refine the technology around each project.
 
 ## Selected Work
 
