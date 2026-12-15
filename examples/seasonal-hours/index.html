@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Seasonal opening hours checker · Stormy Studios</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#111;--blue:#1458c4;--tint:#dfebfe;--paper:#f3f3ef;--line:#c7ced8}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.52 system-ui,sans-serif}
+main,footer{max-width:70rem;margin:auto;padding:clamp(.9rem,4vw,3rem)}
+main{padding-bottom:0}
+header,.between,.controls{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+header{padding-bottom:1.4rem}
+.brand{display:flex;align-items:center;gap:.65rem;font-size:1.06rem;letter-spacing:-.04em;font-weight:900}
+svg{background:var(--blue);height:2.55rem;width:2.55rem}
+p,h1,h2,h3{margin:0}
+p{max-width:65ch}
+h1,h2,h3{line-height:1.07;letter-spacing:-.04em}
+h1{font-size:clamp(2.3rem,5.8vw,4.2rem);max-width:15ch}
+h2{font-size:clamp(1.45rem,4vw,2rem)}
+h3{font-size:1.2rem}
+.hero,section{padding:clamp(1rem,4vw,2rem);background:white;margin-bottom:1rem}
+.hero{background:var(--ink);color:white;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:1.5rem}
+.hero p{color:#edf4ff;font-size:1.05rem}
+.hero span{color:#97bcff}
+.kicker{font-size:.8rem;font-weight:800;color:var(--blue);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.45rem}
+.hint,footer{font-size:.93rem;color:#384455}
+.hint{margin:.8rem 0 1rem}
+.controls{justify-content:flex-start}
+button,input,textarea{font:inherit;border-radius:0}
+button{padding:.7rem 1rem;min-height:46px;font-weight:700;cursor:pointer;color:white;background:var(--blue);border:2px solid transparent}
+.secondary{color:var(--ink);background:white;border-color:var(--ink)}
+button:hover{background:#102f63;color:white}
+button:disabled{background:#e7ecf4;color:#424d5c;cursor:default}
+:focus-visible{outline:3px solid #1345ad;outline-offset:4px}
+input,textarea{padding:.7rem .65rem;width:100%;min-width:0;min-height:48px;background:white;border:1px solid #606c7c;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=date]{appearance:none;display:block}
+input[aria-invalid=true]{border:2px solid #a32e00}
+input[type=checkbox]{width:1.25rem;height:1.25rem;min-height:0;accent-color:var(--blue);margin:0}
+label{display:block;min-width:0}
+label span,.skip{display:block;margin-bottom:.36rem;font-size:.92rem;font-weight:650}
+.skip{display:flex;align-items:center;gap:.6rem;margin:0;min-height:44px;cursor:pointer}
+.row{display:grid;grid-template-columns:minmax(11rem,.78fr) 1fr 1fr;gap:1rem}
+.row>*{min-width:0}
+.source{border-top:1px solid var(--line);padding:.85rem 0 1.25rem}
+.source:last-child{padding-bottom:0}
+.fields{margin-top:.45rem}
+.result{margin-top:.75rem;padding:.75rem 1rem;font-size:.96rem;background:#f0f2f6;overflow-wrap:anywhere}
+.result:empty{display:none}
+.result[data-state="change"]{background:#fff0e4;color:#702500}
+.result[data-state="match"]{background:#e1f5e9;color:#114b2c}
+.summary{font-weight:700;color:var(--blue);margin:.65rem 0 1.2rem}
+#notice{padding:.88rem 1rem;background:var(--tint);margin:-.5rem 0 1rem;max-width:none}
+#copyInfo{font-size:.94rem;font-weight:600}
+textarea{display:block;line-height:1.55;resize:vertical;min-height:14rem;margin:1rem 0}
+#printout{display:none}
+.actions{display:flex;gap:.65rem;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:49rem){.hero,.row{grid-template-columns:1fr}.hero{gap:1rem}.row{gap:.66rem}.source .between{gap:.25rem}.actions{gap:.5rem}header{padding-bottom:1rem}button{padding:.65rem .78rem}}
+@media print{header .actions,.hero,section:not(#report),#report .controls,#report textarea,footer,#report .hint,.kicker{display:none}#printout{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:11pt/1.55 system-ui,sans-serif}main,#report,body{padding:0;background:white}svg{display:none}#notice{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#2569d8" d="M0 0h512v512H0z"/><path fill="#fff" d="M137.288 361.135C91.32 361.135 54 323.815 54 277.848c0-44.099 34.346-80.238 77.725-83.105C147.892 142.22 196.832 104 254.63 104c57.752 0 106.66 38.16 122.866 90.619 44.511 1.658 80.139 38.315 80.139 83.229 0 43.672-33.686 79.538-76.47 83.012v.276H137.288Z"/><path fill="#2569d8" d="M300.958 139.908a1.9 1.9 0 0 0-3.03-2.203l-87.624 86.186a5.065 5.065 0 0 0 3.552 8.677H295.4a5.065 5.065 0 0 1 3.552 8.676l-87.623 86.187a1.9 1.9 0 0 1-3.031-2.204z"/></svg>STORMY STUDIOS</div>
+<div class="actions"><button class="secondary" id="example" type="button">Load example</button><button id="clear" type="button">Start blank</button></div>
+</header>
+<div class="hero">
+<h1>Open today. <span>Still serving?</span></h1>
+<p>Check one date across your website, local listing and menu. Catch an early kitchen close or an old holiday notice before someone makes a wasted trip.</p>
+</div>
+<noscript><p>Enable JavaScript to compare schedules in this file.</p></noscript>
+<p id="notice"><strong>Fictional example.</strong> A café near Looe, Cornwall, is open on Boxing Day. The kitchen finishes earlier than the café. Choose Start blank to check your own hours.</p>
+<section aria-labelledby="agreed">
+<p class="kicker">01 / Confirmed hours</p>
+<h2 id="agreed">What has the team agreed?</h2>
+<p class="hint" id="format">Use local 24-hour times, such as <strong>10:00–16:00</strong>. Separate split shifts with a comma. Enter <strong>Closed</strong> for a full closure. If the venue is closed, leave the kitchen blank. For overnight hours, stop at 24:00 and check the next day separately.</p>
+<div id="base"></div>
+<div id="warning" class="result" data-state="change" role="alert"></div>
+</section>
+<section aria-labelledby="published">
+<p class="kicker">02 / Published hours</p>
+<h2 id="published">What will customers see?</h2>
+<p class="hint" id="channelHint">Enter the date each source actually covers, including the year. Leave the date blank if it only shows regular hours. A blank time means the information is missing. Skip any source you do not use.</p>
+<p id="summary" class="summary" role="status"></p>
+<div id="channels"></div>
+</section>
+<section id="report" aria-labelledby="outputTitle">
+<p class="kicker">03 / Handover</p>
+<h2 id="outputTitle">One set of hours to share.</h2>
+<p class="hint">Copy the agreed wording and a checklist for the person making the updates. Reopen each public page and the downloaded file after publishing.</p>
+<textarea id="output" aria-label="Agreed hours and correction checklist" readonly rows="11"></textarea>
+<div class="controls">
+<button type="button" id="copy">Copy checklist</button>
+<button type="button" id="print" class="secondary">Print</button>
+<span id="copyInfo" role="status"></span>
+</div>
+<div id="printout"></div>
+</section>
+</main>
+<footer>Works offline. Your entries stay in this tab. The checker only compares what you enter. It never fetches, publishes or changes opening hours.</footer>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const sources = ['Website', 'Local business listing', 'PDF or printed menu'];
+const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeZone: 'UTC' });
+
+function fields(key, name) {
+  return '<div class="row fields">' +
+    ['Date', 'Venue hours', 'Kitchen hours'].map((label, i) =>
+      '<label><span>' + label + '</span><input aria-label="' + name + ' — ' + label +
+      '" autocomplete="off" aria-describedby="format ' + (key === 'agreed' ? 'warning' : 'channelHint ' + key + '-status') +
+      '" id="' + key + i + '" ' + (i === 0 ? 'type="date" min="0001-01-01" max="9999-12-31"' :
+        'type="text" maxlength="120" spellcheck="false" placeholder="' + (i === 1 ? '10:00–16:00' : '11:00–14:30') + '"') +
+      '></label>').join('') + '</div>';
+}
+byId('base').innerHTML = fields('agreed','Confirmed');
+byId('channels').innerHTML = sources.map((name,i) =>
+  '<div class="source" role="group" aria-labelledby="title' + i + '">' +
+  '<div class="between"><h3 id="title' + i + '">' + name + '</h3>' +
+  '<label class="skip"><input id="skip' + i + '" type="checkbox" aria-label="Skip ' + name + '">Skip this source</label></div>' +
+  '<div id="fields' + i + '">' + fields('s' + i, name) + '</div>' +
+  '<div id="s' + i + '-status" class="result"></div></div>').join('');
+
+function minutes(stamp) {
+  const [h,m] = stamp.split(':').map(Number);
+  return h * 60 + m;
+}
+function clock(n) {
+  return String(Math.floor(n / 60)).padStart(2,'0') + ':' + String(n % 60).padStart(2,'0');
+}
+// A missing value differs from an explicit closure, represented by an empty list.
+function parseHours(raw) {
+  const value = raw.trim();
+  if (!value) return null;
+  if (/^closed$/i.test(value)) return [];
+  const spans = value.split(',').map(part => {
+    const pair = part.trim().match(/^([0-9]{1,2}:[0-5][0-9])\s*(?:[-–—]|to)\s*([0-9]{1,2}:[0-5][0-9])$/i);
+    if (!pair) throw Error('Use 10:00–16:00 or Closed.');
+    const start = minutes(pair[1]), end = minutes(pair[2]);
+    if (start >= end || end > 1440) throw Error('Check that the end follows the start on the same day.');
+    return [start,end];
+  }).sort((a,b) => a[0] - b[0]);
+  const result = [];
+  for (const span of spans) {
+    const previous = result[result.length - 1];
+    if (previous && previous[1] > span[0]) throw Error('Remove any overlapping times.');
+    if (previous && previous[1] === span[0]) previous[1] = span[1];
+    else result.push(span);
+  }
+  return result;
+}
+function show(spans) {
+  if (!spans) return '';
+  return spans.length ? spans.map(([s,e]) => clock(s) + '–' + clock(e)).join(', ') : 'Closed';
+}
+function read(key) {
+  const boxes = [0,1,2].map(i => byId(key + i));
+  const problems = [];
+  boxes.forEach(input => input.removeAttribute('aria-invalid'));
+  function error(i, message) {
+    boxes[i].setAttribute('aria-invalid','true');
+    problems.push(message);
+  }
+  const date = boxes[0].valueAsDate;
+  if (boxes[0].validity.badInput || !boxes[0].validity.valid) error(0, 'Check the date and year.');
+  const hours = boxes.slice(1).map((box,i) => {
+    try { return parseHours(box.value); }
+    catch (e) { error(i + 1, (i ? 'Kitchen. ' : 'Venue. ') + e.message); return null; }
+  });
+  const venue = hours[0];
+  let kitchen = hours[1];
+  if (venue && !venue.length && !boxes[2].value.trim()) kitchen = [];
+  if (venue && kitchen && kitchen.some(([s,e]) => !venue.some(([a,b]) => a <= s && e <= b))) {
+    error(2,'Kitchen service falls outside venue hours.');
+  }
+  return { date:date && formatDate.format(date), venue:show(venue), kitchen:show(kitchen), problems };
+}
+function compare(goal, seen) {
+  const changes = [], checks = [...seen.problems];
+  for (const [key,label] of [['date','Date'],['venue','Venue'],['kitchen','Kitchen']]) {
+    if (!seen[key]) checks.push('Confirm ' + label.toLowerCase() + ' details.');
+    else if (seen[key] !== goal[key]) changes.push(label + ' shows ' + seen[key] + '. Use ' + goal[key] + '.');
+  }
+  if (changes.length) return ['change','Change',changes.concat(checks).join(' ')];
+  if (checks.length) return ['check','Check',checks.join(' ')];
+  return ['match','Matches','The date and both sets of hours agree.'];
+}
+
+function update() {
+  byId('copyInfo').textContent = '';
+  const goal = read('agreed');
+  const ready = goal.date && goal.venue && goal.kitchen && !goal.problems.length;
+  const warning = goal.problems.join(' ') || (ready ? '' : 'Complete the confirmed date, venue and kitchen hours to compare.');
+  byId('warning').textContent = warning;
+  const checklist = [];
+  let included = 0, matches = 0;
+  sources.forEach((name,i) => {
+    const skip = byId('skip' + i).checked;
+    byId('fields' + i).hidden = skip;
+    const status = byId('s' + i + '-status');
+    if (skip || !ready) {
+      status.textContent = '';
+      return;
+    }
+    included++;
+    const [state,label,note] = compare(goal,read('s' + i));
+    if (state === 'match') matches++;
+    status.dataset.state = state;
+    status.textContent = label + ' — ' + note;
+    checklist.push((state === 'match' ? '[x] ' : '[ ] ') + name + ' — ' + note);
+  });
+  const summary = !ready ? 'Waiting for confirmed hours.' : !included ? 'Include at least one source to compare.' :
+    matches + ' of ' + included + ' confirmed. ' + (matches === included ? 'All selected sources agree.' :
+    (included - matches) + ' to review.');
+  byId('summary').textContent = summary;
+  const wording = goal.venue === 'Closed' ? 'Closed all day.' :
+    'Open ' + goal.venue + '. ' + (goal.kitchen === 'Closed' ? 'Kitchen closed.' : 'Food served ' + goal.kitchen + '.');
+  const report = !ready || !included ? warning || summary :
+    [byId('notice').hidden ? 'Confirmed hours' : 'Fictional example • Looe café',goal.date,wording,'',
+    'Before publishing',summary,...checklist,'','After any changes',
+    '[ ] Check the public hours on a phone, including any dated downloads.',
+    '[ ] Remove expired notices and confirm the regular hours resume.'].join('\n');
+  byId('output').value = report;
+  byId('printout').textContent = report;
+  byId('copy').disabled = byId('print').disabled = !ready || !included;
+}
+
+function load(example) {
+  const demo = [
+    ['2026-12-26','10:00–16:00','11:00–14:30'],
+    ['2026-12-26','10:00–16:00','11:00–14:30'],
+    ['2026-12-26','Closed',''],
+    ['2025-12-26','10:00–16:00','11:00–15:30']
+  ];
+  ['agreed','s0','s1','s2'].forEach((key,index) => {
+    for (let i=0; i<3; i++) byId(key+i).value = example ? demo[index][i] : '';
+  });
+  sources.forEach((name,i) => byId('skip'+i).checked = false);
+  byId('notice').hidden = !example;
+  update();
+}
+byId('clear').addEventListener('click', () => {load(false); byId('agreed0').focus();});
+byId('example').addEventListener('click', () => load(true));
+document.addEventListener('input', update);
+byId('print').addEventListener('click', () => window.print());
+byId('copy').addEventListener('click', async () => {
+  const box = byId('output');
+  try {
+    await navigator.clipboard.writeText(box.value);
+    byId('copyInfo').textContent = 'Checklist copied.';
+  } catch {
+    box.focus();
+    box.select();
+    byId('copyInfo').textContent = 'Checklist selected. Use Copy or press Ctrl+C or ⌘C.';
+  }
+});
+load(true);
+</script>
+</body>
+</html>

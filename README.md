@@ -67,6 +67,8 @@ Individual testimonial cards reproduced from [the Stormy Studios website](https:
 
 ## Practical Resources
 
+- [Seasonal opening hours checker](examples/seasonal-hours/) — compare a venue’s website, local listing and menu for one date and copy a checklist of corrections.
+- [Search intent review](examples/search-intent-review/) — use a small offline Python tool to spot when buyers and sellers reach unexpected pages from search.
 - [Website URL migration worksheet](examples/url-migration-worksheet/) — a versioned guide and editable URL map for keeping important pages and enquiry routes intact during a rebuild.
 - [Native HTML FAQ](examples/native-html-faq/) — a standalone source companion to our FAQ tutorial, with native disclosure controls, readable answers and implementation notes.
 
