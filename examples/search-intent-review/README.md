@@ -1,6 +1,8 @@
 # Did the search lead to the right page?
 
-A hotel owner in Exeter wants a valuation. A buyer wants to see hotels for sale. Both might search for a commercial property agent. If you group their visits together, a busy listings page can hide a difficult journey for owners.
+**Demo data.** All page paths and traffic figures in this example are fictional.
+
+Imagine two people searching in Exeter. A hotel owner wants a valuation. A buyer wants to see hotels for sale. Both might search for a commercial property agent. If you group their visits together, a busy listings page can hide a difficult journey for owners.
 
 This small offline check groups search traffic by the task you assign to each query. It shows which unexpected pages received the most clicks and how much of each task’s traffic they took.
 
@@ -14,12 +16,12 @@ python3 review.py sample.csv
 
 ```text
 7 of 28 clicks went to unexpected pages.
-Request a valuation | /hotels-for-sale/ | 6/9 clicks, 46 impressions | expected /sell-a-hotel/
-Find a hotel to buy | /sell-a-hotel/ | 1/19 clicks, 20 impressions | expected /hotels-for-sale/
-Find a hotel to buy | /contact/ | 0/19 clicks, 52 impressions | expected /hotels-for-sale/
+Demo — Request a valuation | /hotels-for-sale/ | 6/9 clicks, 46 impressions | expected /sell-a-hotel/
+Demo — Find a hotel to buy | /sell-a-hotel/ | 1/19 clicks, 20 impressions | expected /hotels-for-sale/
+Demo — Find a hotel to buy | /contact/ | 0/19 clicks, 52 impressions | expected /hotels-for-sale/
 ```
 
-All figures and paths are fictional. The contact page had the most unexpected impressions, yet nobody clicked it. Start with the listings page, where six of the nine valuation clicks landed. Open it on a phone. Can an owner find the valuation route without returning to search?
+In the example, the contact page had the most unexpected impressions, yet nobody clicked it. Start with the listings page, where six of the nine valuation clicks landed. Open it on a phone. Can an owner find the valuation route without returning to search?
 
 ## Prepare your own CSV
 
