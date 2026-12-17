@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five what? A shop design example by Stormy Studios</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#101010;--blue:#195abf;--pale:#e0ebfa;--warm:#f2f2ef}
+body{margin:0;font:1.05rem/1.55 system-ui,sans-serif;color:var(--ink);border-top:8px solid #2569d8}
+main{max-width:62rem;margin:auto;padding:clamp(.85rem,4vw,3rem)}
+header{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+header strong{letter-spacing:-.045em;font-size:1.1rem}
+header span,.kicker{font-weight:750;text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;color:var(--blue)}
+header span{margin-left:auto}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.04;letter-spacing:-.065em;margin:clamp(1.25rem,5vw,3rem) 0 .75rem}
+h1 em{font-style:normal;color:var(--blue)}
+h2{font-size:1.45rem;letter-spacing:-.035em;line-height:1.18;margin:.5rem 0 .8rem}
+p{max-width:58ch}
+fieldset{padding:0;border:0;margin:1.75rem 0 .8rem;min-inline-size:0}
+legend{margin-bottom:.65rem;font-weight:700;padding:0}
+.choices,.columns{display:grid;gap:.6rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.choices label{display:flex;align-items:center;gap:.55rem;font-size:.96rem;font-weight:680;background:var(--pale);padding:.9rem;cursor:pointer}
+.choices label:has(:checked){background:var(--ink);color:white}
+input[type=radio]{margin:0;accent-color:#2569d8;flex-shrink:0;width:1.2rem;height:1.2rem}
+.columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+section{background:var(--warm);padding:clamp(1rem,3.2vw,2rem);overflow-wrap:anywhere}
+.summary{background:var(--blue);color:white}
+.summary .kicker{color:white}
+.quantity{display:block;font-weight:750;margin-top:1.4rem}
+input[type=number]{margin:.35rem 0 .75rem;font:inherit;font-size:1.5rem;font-weight:750;background:white;color:var(--ink);width:8rem;max-width:100%;border:2px solid;padding:.55rem}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.choices label:focus-within{outline:3px solid #2569d8;outline-offset:3px}
+dl{margin:1.25rem 0}
+dl div{padding:.75rem 0;border-top:1px solid #adc9f7}
+dd{margin:0;font-variant-numeric:tabular-nums;font-weight:780;font-size:clamp(1.55rem,4vw,2.3rem);line-height:1.3;letter-spacing:-.03em}
+dt,footer,#hint,#assumptions{font-size:.95rem}
+footer{padding-top:1.1rem}
+[hidden]{display:none}
+@media(max-width:43rem){.choices,.columns{grid-template-columns:minmax(0,1fr)}header span{margin:0}.choices label{padding:.75rem}fieldset{margin-top:1rem}}
+@media(forced-colors:active){section,.choices label{border:1px solid CanvasText}}
+</style>
+<main>
+<header><strong>STORMY STUDIOS</strong><span>Shop design example</span></header>
+<h1>Five <em>what?</em></h1>
+<p>Five people share seven computers. Choose a product and see what the same quantity buys. The three options are separate examples.</p>
+<noscript>Enable JavaScript to try this offline example.</noscript>
+<div id="example" hidden>
+<fieldset>
+<legend>Choose a product</legend>
+<div class="choices">
+<label><input type="radio" name="product" value="user" checked>Five people, seven computers</label>
+<label><input type="radio" name="product" value="device">Device cover</label>
+<label><input type="radio" name="product" value="mailbox">Mailbox licences</label>
+</div>
+</fieldset>
+<div class="columns">
+<section aria-labelledby="product-name">
+<p class="kicker">Demo prices · excluding VAT</p>
+<h2 id="product-name"></h2>
+<p id="rate"></p>
+<label class="quantity" for="count" id="label"></label>
+<input type="number" id="count" min="1" max="999" step="1" value="5" required inputmode="numeric" aria-describedby="rate hint">
+<p id="hint"></p>
+</section>
+<section class="summary" aria-labelledby="summary-title">
+<p id="summary-title" class="kicker">What you get</p>
+<div role="status" aria-live="polite" aria-atomic="true">
+<h2 id="included"></h2>
+<p id="scope"></p>
+<dl id="prices">
+<div><dt>Each month, excluding VAT</dt><dd id="monthly"></dd></div>
+<div><dt>Over 12 months, excluding VAT</dt><dd id="annual"></dd></div>
+</dl>
+</div>
+<p id="assumptions">The total assumes a fixed rate and quantity. Separately quoted extras are excluded.</p>
+</section>
+</div>
+</div>
+<footer><strong>Try the shop test.</strong> Cover the product title. Can you still tell what the number counts, how often you pay and how long you’re committing for?</footer>
+</main>
+<script>
+'use strict';
+const products = {
+  user: {title:'Team package', unit:'user', plural:'users', pence:2500,
+    hint:'Each user gets one managed computer and one mailbox. Additional computers need a separate quote.'},
+  device: {title:'Device cover', unit:'device', plural:'devices', pence:750,
+    hint:'Count each computer once, even if several people use it.'},
+  mailbox: {title:'Mailbox licences', unit:'mailbox', plural:'mailboxes', pence:425,
+    hint:'Count the mailboxes you want to license. Devices are outside this plan.'}
+};
+const money = new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
+const pounds = pence => money.format(pence / 100);
+const units = (n,one,many=one+'s') => n+' '+(n===1 ? one : many);
+function order(key,n) {
+  if (!Number.isInteger(n) || n < 1 || n > 999) return null;
+  const item=products[key];
+  const monthly=n*item.pence;
+  const title=units(n,item.unit,item.plural);
+  const people=Math.max(5-n,0), spare=Math.max(7-n,0);
+  let scope;
+  if(key==='user') {
+    scope='Includes '+units(n,'computer')+' and '+units(n,'mailbox','mailboxes')+'. ';
+    if(people) scope+='Choose five users for the whole team, then request a quote for two extra computers.';
+    else if(n===5) scope+='Request a separate quote for two extra computers.';
+    else scope+='This team only needs five users. Ask for a separate quote for its two extra computers.';
+  } else if(key==='device') {
+    scope=spare ? 'Add '+units(spare,'device')+' to cover all seven computers.' :
+      n===7 ? 'All seven computers are covered.' : 'The team has seven computers. Check the extra cover before ordering.';
+  } else {
+    scope=people ? 'Add '+units(people,'mailbox','mailboxes')+' for one per person.' :
+      n===5 ? 'One mailbox for each of the five people.' : 'Check whether the team needs more than five mailboxes.';
+  }
+  return {title,scope,monthly,annual:monthly*12};
+}
+const get=id=>document.getElementById(id);
+const count=get('count');
+function render(){
+  const key=document.querySelector('input[name="product"]:checked').value;
+  const item=products[key];
+  get('product-name').textContent=item.title;
+  get('label').textContent='Number of '+item.plural;
+  get('rate').textContent=pounds(item.pence)+' per '+item.unit+' per month. Billed monthly for a minimum of 12 months.';
+  get('hint').textContent=item.hint;
+  const offer=order(key,count.valueAsNumber);
+  count.setAttribute('aria-invalid',String(!offer));
+  get('included').textContent=offer ? offer.title : 'Check the quantity';
+  get('scope').textContent=offer ? offer.scope : 'Enter a whole number from 1 to 999.';
+  get('prices').hidden=get('assumptions').hidden=!offer;
+  get('monthly').textContent=offer ? pounds(offer.monthly) : '';
+  get('annual').textContent=offer ? pounds(offer.annual) : '';
+}
+document.querySelectorAll('input[name="product"]').forEach(r=>r.addEventListener('change',render));
+count.addEventListener('input',render);
+window.addEventListener('pageshow',render);
+render();
+get('example').hidden=false;
+</script>
+</html>

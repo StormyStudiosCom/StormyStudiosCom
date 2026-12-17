@@ -67,6 +67,7 @@ Individual testimonial cards reproduced from [the Stormy Studios website](https:
 
 ## Practical Resources
 
+- [Five what? A better quantity field for online shops](examples/quantity-labels/) — try an offline shop example that shows what five users, devices or mailboxes actually buy.
 - [Seasonal opening hours checker](examples/seasonal-hours/) — compare a venue’s website, local listing and menu for one date and copy a checklist of corrections.
 - [Search intent review](examples/search-intent-review/) — use a small offline Python tool to spot when buyers and sellers reach unexpected pages from search.
 - [Website URL migration worksheet](examples/url-migration-worksheet/) — a versioned guide and editable URL map for keeping important pages and enquiry routes intact during a rebuild.
