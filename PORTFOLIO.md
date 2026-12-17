@@ -6,7 +6,9 @@ Websites, identities and digital products, with desktop, tablet and mobile views
 
 ## Ware Commercial
 
-A bespoke content-managed commercial property website in Exeter, Devon, with prominent property search routes and strong imagery. [Live website](https://warecommercial.com/)
+For Ware Commercial in Exeter, Devon, we brought property search, photography and enquiries together. Buyers can browse by category, from shops to hospitality businesses. The agency can update its own listings in WordPress.
+
+[Explore the property search design](https://stormystudios.com/work/ware-commercial/) · [Live website](https://warecommercial.com/)
 
 ![Ware Commercial desktop Safari screenshot](media/ware-commercial-desktop.png)
 
@@ -16,7 +18,9 @@ A bespoke content-managed commercial property website in Exeter, Devon, with pro
 
 ## Longstone IT
 
-Brand identity and a refreshed bespoke website for a managed IT provider in Kingsbridge, Devon, with clear service routes and fast support journeys. [Live website](https://longstoneit.com/)
+For Longstone IT in Kingsbridge, Devon, we gave existing customers a direct route to support. New visitors can compare services or browse the WooCommerce shop. We carried the cyan of the new identity through all three.
+
+[See how we organised services, support and shopping](https://stormystudios.com/work/longstone-it/) · [Live website](https://longstoneit.com/)
 
 ![Longstone IT desktop Safari screenshot](media/longstone-desktop.png)
 
@@ -70,7 +74,9 @@ Branding and website work in the South Hams, bringing clear guidance and practic
 
 ## Smash Em
 
-**Awaiting launch. Looe, Cornwall.** A streamlined bespoke website built around Smash Em's existing brand. Its custom CMS manages menus, daily specials, service updates and photography, with downloadable menus generated from the same content.
+**Awaiting launch. Looe, Cornwall.** When the price of a burger changes, the team should only have to edit it once. We built a menu editor that feeds both the website and the downloadable menu. The previews below show what customers see and what the team can change before service.
+
+[Explore the Smash Em website and menu editor](https://stormystudios.com/work/smash-em/)
 
 ### Website
 
