@@ -6,9 +6,7 @@
 
 Stormy Studios is an independent web design and development studio in **Pelynt, near Looe, Cornwall**. We create bespoke websites, identities and digital products for businesses across Cornwall, Devon and the UK, backed by more than 25 years of website design and development experience.
 
-The studio is led by Matt Fryer, a web designer and developer.
-
-Clear direction, considered design and dependable technical work, from the first conversation through to launch and ongoing care.
+Our founder, Matt Fryer, was born in Plymouth. He studied Graphic Design at Arts University Plymouth and Computer Science with Business Management at the University of Exeter. Most of our clients are in Devon. We work with businesses across the UK.
 
 [Visit the website](https://stormystudios.com/) · [Explore the work](https://stormystudios.com/#work) · [Discuss a project](https://stormystudios.com/#contact)
 
@@ -18,14 +16,14 @@ Clear direction, considered design and dependable technical work, from the first
 | --- | --- | --- |
 | Website strategy and structure | Bespoke, responsive websites | [Technical and on-site SEO](https://stormystudios.com/seo-cornwall-devon/) |
 | Brand identity and digital design | Custom content management systems | Accessibility and performance testing |
-| Interface and product design | Ecommerce and Shopify development | Hosting, maintenance and website support |
-| Clear content and user journeys | Web applications, portals and integrations | AI consulting and useful integrations |
+| Interface and product design | Ecommerce and Shopify development | Hosting, domain email and website care |
+| Clear content and user journeys | Web applications, portals and integrations | [AI consultancy for websites and apps](https://stormystudios.com/website-technology/#ai-consultancy) |
 
 Every project is shaped around the business and the people using it. Our [approach to platforms, security and ongoing care](https://stormystudios.com/website-technology/) explains how we choose and refine the technology around each project.
 
 ## Selected Work
 
-From Ware Commercial’s property website to Longstone IT’s identity and website, see [our work with Devon businesses](https://stormystudios.com/devon-web-design/) and how we approach each project.
+Two details from [our web design projects in Devon](https://stormystudios.com/devon-web-design/) show how we approach a brief. Ware Commercial’s agents receive the exact listing link with a buyer’s enquiry. At Longstone IT, customers can flag how urgent a problem is and follow the request through their support portal.
 
 | Ware Commercial | Longstone IT | Crayon Architects |
 | --- | --- | --- |
@@ -67,6 +65,7 @@ Individual testimonial cards reproduced from [the Stormy Studios website](https:
 
 ## Practical Resources
 
+- [Does the enquiry point to the right property?](examples/property-enquiry-check/) — a two-tab test for listing enquiries, including a short handover record for the team checking the inbox.
 - [Five what? A better quantity field for online shops](examples/quantity-labels/) — try an offline shop example that shows what five users, devices or mailboxes actually buy.
 - [Seasonal opening hours checker](examples/seasonal-hours/) — compare a venue’s website, local listing and menu for one date and copy a checklist of corrections.
 - [Search intent review](examples/search-intent-review/) — use a small offline Python tool to spot when buyers and sellers reach unexpected pages from search.
