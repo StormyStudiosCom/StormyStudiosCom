@@ -65,6 +65,7 @@ Individual testimonial cards reproduced from [the Stormy Studios website](https:
 
 ## Practical Resources
 
+- [Would you trust this assistant with a booking enquiry?](examples/website-assistant-review/) — test six customer questions against a fictional menu and booking policy. Check what happens when a price disappears or a guest changes their mind.
 - [Does the enquiry point to the right property?](examples/property-enquiry-check/) — a two-tab test for listing enquiries, including a short handover record for the team checking the inbox.
 - [Five what? A better quantity field for online shops](examples/quantity-labels/) — try an offline shop example that shows what five users, devices or mailboxes actually buy.
 - [Seasonal opening hours checker](examples/seasonal-hours/) — compare a venue’s website, local listing and menu for one date and copy a checklist of corrections.
