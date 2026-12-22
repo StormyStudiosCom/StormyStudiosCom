@@ -38,3 +38,9 @@ Repeated task and page pairs are added together, so avoid overlapping exports. T
 An unexpected destination can still do the job. Check the page title, opening copy and next action before changing anything. If a useful listings page also attracts owners, try a clear link to valuations. Preserve the buyer journey. Compare equivalent periods afterwards and check completed valuation requests alongside clicks.
 
 For two real Devon examples, see [how we separated property enquiries at Ware Commercial and routed IT enquiries at Longstone](https://stormystudios.com/seo-cornwall-devon/#seo-work).
+
+## Check the device mix before you make a change
+
+Repeat the review with the same dates and country, filtering once for phones and once for desktops. If a problem is concentrated on one device, reproduce that journey first. Check the route on a real screen before editing a title or moving a page.
+
+In a separate [two-week comparison from our own UK search results](https://stormystudios.com/seo-cornwall-devon/#cornwall-search-study), mobile clicks for one query rose by eleven while desktop clicks fell by one. That tells us which device to start testing on. It cannot tell us whether ten extra people got in touch. These observations are separate from the fictional property data above.
