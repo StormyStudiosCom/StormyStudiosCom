@@ -4,6 +4,8 @@ Imagine a buyer opening two listings, comparing the photos and enquiring about t
 
 That’s a failure a single-tab form test can miss. It can happen when a site remembers the most recently viewed listing for the whole session. Here’s how to catch it before launch.
 
+For a quick handover with a client, use [the three-question enquiry checklist](https://stormystudios.com/devon-web-design/#two-tab-test). It suggests what to fix first. Answers stay on the page. For a release test, include the delivery and error checks below.
+
 ## A two-tab check
 
 Use a staging site with a test inbox. Disable live CRM actions, customer replies and lead reporting for the test. Use made-up details and an address you control.
